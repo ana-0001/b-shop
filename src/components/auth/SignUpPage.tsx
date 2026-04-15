@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useAppStore } from '@/lib/store'
 import { useTranslation } from '@/lib/useTranslation'
+import { api } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -58,13 +59,9 @@ export function SignUpPage() {
 
     setLoading(true)
     try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password, phone }),
-      })
-
-      const data = await res.json()
+      const data = await api.post<{
+        user: { id: string; name: string; email: string; role: string; avatar?: string }
+      }>('/api/auth/register', { name, email, password, phone })
 
       if (!data.success) {
         setError(data.error?.message || t('auth.invalidCredentials'))
@@ -72,10 +69,11 @@ export function SignUpPage() {
       }
 
       login({
-        id: data.data.user.id,
-        name: data.data.user.name,
-        email: data.data.user.email,
-        role: data.data.user.role,
+        id: data.data!.user.id,
+        name: data.data!.user.name,
+        email: data.data!.user.email,
+        role: data.data!.user.role,
+        avatar: data.data!.user.avatar,
       })
     } catch {
       setError(t('errors.500Desc'))

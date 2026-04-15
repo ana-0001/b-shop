@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from '@/lib/useTranslation'
 import { useAppStore } from '@/lib/store'
+import { api } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -81,17 +82,14 @@ export function OrdersPage() {
   const fetchOrders = useCallback(async () => {
     setLoading(true)
     try {
-      const params = new URLSearchParams({
+      const data = await api.get<Order[]>('/api/orders', {
         page: '1',
         limit: '50',
         ...(statusFilter && { status: statusFilter }),
       })
 
-      const res = await fetch(`/api/orders?${params}`)
-      const data = await res.json()
-
       if (data.success) {
-        setOrders(data.data)
+        setOrders(data.data || [])
       }
     } catch (error) {
       console.error('Failed to fetch orders:', error)
@@ -99,7 +97,7 @@ export function OrdersPage() {
     } finally {
       setLoading(false)
     }
-  }, [statusFilter])
+  }, [statusFilter, t])
 
   useEffect(() => {
     fetchOrders()
@@ -112,12 +110,7 @@ export function OrdersPage() {
 
   const updateOrderStatus = async (orderId: string, newStatus: string) => {
     try {
-      const res = await fetch(`/api/orders/${orderId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      })
-      const data = await res.json()
+      const data = await api.put(`/api/orders/${orderId}`, { status: newStatus })
 
       if (data.success) {
         toast.success(t('orders.orderStatusUpdated'))
@@ -155,6 +148,16 @@ export function OrdersPage() {
     return map[status] || status
   }
 
+  const getPaymentStatusText = (paymentStatus: string) => {
+    const map: Record<string, string> = {
+      paid: t('orders.delivered'),
+      pending: t('orders.pending'),
+      failed: t('orders.cancelled'),
+      refunded: t('orders.cancelled'),
+    }
+    return map[paymentStatus] || paymentStatus
+  }
+
   const filteredOrders = search
     ? orders.filter(o =>
         o.orderNumber.toLowerCase().includes(search.toLowerCase()) ||
@@ -188,6 +191,7 @@ export function OrdersPage() {
           <SelectContent>
             <SelectItem value="all">{t('common.all')}</SelectItem>
             <SelectItem value="pending">{t('orders.pending')}</SelectItem>
+            <SelectItem value="confirmed">{t('orders.confirmed')}</SelectItem>
             <SelectItem value="processing">{t('orders.processing')}</SelectItem>
             <SelectItem value="shipped">{t('orders.shipped')}</SelectItem>
             <SelectItem value="delivered">{t('orders.delivered')}</SelectItem>

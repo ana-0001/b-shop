@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from '@/lib/useTranslation'
 import { useAppStore } from '@/lib/store'
+import { api } from '@/lib/api-client'
 import {
   Card,
   CardContent,
@@ -70,16 +71,21 @@ export function DashboardPage() {
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const res = await fetch('/api/dashboard')
-        const data = await res.json()
+        const data = await api.get<{
+          stats: DashboardStats
+          monthlyRevenue: MonthlyRevenue[]
+          recentOrders: RecentOrder[]
+          totalOrders: number
+          totalSpent: number
+        }>('/api/dashboard')
 
         if (data.success) {
           if (user?.role === 'admin') {
-            setStats(data.data.stats)
-            setMonthlyRevenue(data.data.monthlyRevenue || [])
-            setRecentOrders(data.data.recentOrders || [])
+            setStats(data.data!.stats)
+            setMonthlyRevenue((data.data!.monthlyRevenue as MonthlyRevenue[]) || [])
+            setRecentOrders((data.data!.recentOrders as RecentOrder[]) || [])
           } else {
-            setUserStats({ totalOrders: data.data.totalOrders, totalSpent: data.data.totalSpent })
+            setUserStats({ totalOrders: data.data!.totalOrders, totalSpent: data.data!.totalSpent })
           }
         }
       } catch (error) {

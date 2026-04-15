@@ -3,15 +3,46 @@ import { useAppStore } from '@/lib/store'
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || ''
 
 class ApiClient {
+  private isRefreshing = false
+  private refreshPromise: Promise<boolean> | null = null
+
   private getToken(): string | undefined {
     if (typeof document === 'undefined') return undefined
     const match = document.cookie.match(/(?:^|; )token=([^;]*)/)
     return match ? decodeURIComponent(match[1]) : undefined
   }
 
+  private async refreshToken(): Promise<boolean> {
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/refresh`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      if (res.ok) return true
+      return false
+    } catch {
+      return false
+    }
+  }
+
+  private async handleTokenRefresh(): Promise<boolean> {
+    if (this.isRefreshing && this.refreshPromise) {
+      return this.refreshPromise
+    }
+
+    this.isRefreshing = true
+    this.refreshPromise = this.refreshToken().finally(() => {
+      this.isRefreshing = false
+      this.refreshPromise = null
+    })
+
+    return this.refreshPromise
+  }
+
   private async request<T>(
     endpoint: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    retries = 1
   ): Promise<{ success: boolean; data?: T; error?: { code: string; message: string }; message?: string; meta?: any }> {
     const token = this.getToken()
 
@@ -28,10 +59,22 @@ class ApiClient {
       const response = await fetch(`${API_BASE}${endpoint}`, {
         ...options,
         headers,
+        credentials: 'include',
       })
 
-      // If 401, clear auth state
-      if (response.status === 401) {
+      // If 401 and we haven't retried yet, try token refresh
+      if (response.status === 401 && retries > 0) {
+        const refreshed = await this.handleTokenRefresh()
+        if (refreshed) {
+          // Retry the original request with new token
+          const newToken = this.getToken()
+          if (newToken) {
+            headers['Authorization'] = `Bearer ${newToken}`
+          }
+          return this.request<T>(endpoint, { ...options, headers }, retries - 1)
+        }
+
+        // Refresh failed, clear auth state
         const store = useAppStore.getState()
         if (store.isAuthenticated) {
           store.logout()

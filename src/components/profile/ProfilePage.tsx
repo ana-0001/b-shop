@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
 import { useAppStore } from '@/lib/store'
 import { useTranslation } from '@/lib/useTranslation'
+import { api } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -19,6 +19,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Moon, Sun, Languages, Save, Loader2, User } from 'lucide-react'
 import { toast } from 'sonner'
+import { useState } from 'react'
 
 export function ProfilePage() {
   const { user, theme, setTheme, locale, setLocale, login } = useAppStore()
@@ -27,7 +28,7 @@ export function ProfilePage() {
   // Profile form
   const [name, setName] = useState(user?.name || '')
   const [email, setEmail] = useState(user?.email || '')
-  const [phone, setPhone] = useState('')
+  const [phone, setPhone] = useState(user?.phone || '')
   const [saving, setSaving] = useState(false)
 
   const handleSaveProfile = async () => {
@@ -38,16 +39,13 @@ export function ProfilePage() {
 
     setSaving(true)
     try {
-      const res = await fetch('/api/users/me', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone }),
-      })
-      const data = await res.json()
+      const data = await api.put<{
+        id: string; name: string; email: string; phone?: string; avatar?: string
+      }>('/api/users/me', { name, email, phone })
 
       if (data.success) {
         if (user) {
-          login({ ...user, name: data.data.name, email: data.data.email, phone: data.data.phone, avatar: data.data.avatar })
+          login({ ...user, name: data.data!.name, email: data.data!.email, phone: data.data!.phone, avatar: data.data!.avatar })
         }
         toast.success(t('profile.profileUpdated'))
       } else {

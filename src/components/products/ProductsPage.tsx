@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useTranslation } from '@/lib/useTranslation'
 import { useAppStore } from '@/lib/store'
+import { api } from '@/lib/api-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -120,7 +121,7 @@ export function ProductsPage() {
   const fetchProducts = useCallback(async () => {
     setLoading(true)
     try {
-      const params = new URLSearchParams({
+      const data = await api.get<Product[]>('/api/products', {
         page: page.toString(),
         limit: '20',
         ...(search && { search }),
@@ -128,11 +129,8 @@ export function ProductsPage() {
         ...(statusFilter && { status: statusFilter }),
       })
 
-      const res = await fetch(`/api/products?${params}`)
-      const data = await res.json()
-
       if (data.success) {
-        setProducts(data.data)
+        setProducts(data.data || [])
         setTotal(data.meta?.total || 0)
       }
     } catch (error) {
@@ -141,7 +139,7 @@ export function ProductsPage() {
     } finally {
       setLoading(false)
     }
-  }, [page, search, categoryFilter, statusFilter])
+  }, [page, search, categoryFilter, statusFilter, t])
 
   useEffect(() => {
     fetchProducts()
@@ -187,16 +185,12 @@ export function ProductsPage() {
         status: form.status,
       }
 
-      const url = selectedProduct ? `/api/products/${selectedProduct.id}` : '/api/products'
-      const method = selectedProduct ? 'PUT' : 'POST'
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-
-      const data = await res.json()
+      let data
+      if (selectedProduct) {
+        data = await api.put(`/api/products/${selectedProduct.id}`, body)
+      } else {
+        data = await api.post('/api/products', body)
+      }
 
       if (data.success) {
         toast.success(selectedProduct ? t('products.productUpdated') : t('products.productCreated'))
@@ -216,8 +210,7 @@ export function ProductsPage() {
     if (!selectedProduct) return
 
     try {
-      const res = await fetch(`/api/products/${selectedProduct.id}`, { method: 'DELETE' })
-      const data = await res.json()
+      const data = await api.del(`/api/products/${selectedProduct.id}`)
 
       if (data.success) {
         toast.success(t('products.productDeleted'))
