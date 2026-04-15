@@ -8,39 +8,68 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  password  String
-  phone     String?
-  role      String   @default("user")
-  avatar    String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  orders    Order[]
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password      String
+  phone         String?
+  role          String   @default("user") // admin, user
+  avatar        String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  orders        Order[]
 }
 
 model Product {
   id          String   @id @default(cuid())
   name        String
+  slug        String   @unique
   description String?
   price       Float
+  compareAtPrice Float? // سعر قبل الخصم
   stock       Int      @default(0)
   category    String?
   image       String?
-  status      String   @default("active")
+  images      String?  // JSON array of image URLs
+  status      String   @default("active") // active, draft, archived
+  sku         String?  @unique
+  barcode     String?
+  weight      Float?
+  dimensions  String?  // JSON {length, width, height}
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
 
 model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items         OrderItem[]
+  subtotal      Float
+  tax           Float       @default(0)
+  shipping      Float       @default(0)
+  discount      Float       @default(0)
+  total         Float
+  status        String      @default("pending") // pending, confirmed, processing, shipped, delivered, cancelled
+  paymentStatus String      @default("pending") // pending, paid, failed, refunded
+  paymentMethod String?     // credit_card, cash_on_delivery, bank_transfer
+  shippingAddress String?   // JSON {street, city, state, zip, country}
+  notes         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model OrderItem {
   id          String   @id @default(cuid())
-  orderNumber String   @unique
-  userId      String
-  user        User     @relation(fields: [userId], references: [id])
-  items       String
-  total       Float
-  status      String   @default("pending")
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  productName String
+  productImage String?
+  price       Float    // سعر المنتج وقت الشراء
+  quantity    Int
+  total       Float    // price * quantity
   createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
 }
