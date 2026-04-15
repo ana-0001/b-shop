@@ -61,6 +61,7 @@ export function DashboardPage() {
   const { t } = useTranslation()
   const { user } = useAppStore()
   const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [userStats, setUserStats] = useState<{ totalOrders: number; totalSpent: number } | null>(null)
   const [monthlyRevenue, setMonthlyRevenue] = useState<MonthlyRevenue[]>([])
   const [recentOrders, setRecentOrders] = useState<RecentOrder[]>([])
   const [loading, setLoading] = useState(true)
@@ -71,10 +72,14 @@ export function DashboardPage() {
         const res = await fetch('/api/dashboard')
         const data = await res.json()
 
-        if (data.success && user?.role === 'admin') {
-          setStats(data.data.stats)
-          setMonthlyRevenue(data.data.monthlyRevenue || [])
-          setRecentOrders(data.data.recentOrders || [])
+        if (data.success) {
+          if (user?.role === 'admin') {
+            setStats(data.data.stats)
+            setMonthlyRevenue(data.data.monthlyRevenue || [])
+            setRecentOrders(data.data.recentOrders || [])
+          } else {
+            setUserStats({ totalOrders: data.data.totalOrders, totalSpent: data.data.totalSpent })
+          }
         }
       } catch (error) {
         console.error('Failed to fetch dashboard:', error)
@@ -125,7 +130,7 @@ export function DashboardPage() {
     )
   }
 
-  if (!stats) {
+  if (!stats && !userStats) {
     return (
       <div className="text-center py-12 text-muted-foreground">
         {t('common.noData')}
@@ -163,6 +168,42 @@ export function DashboardPage() {
       trend: 'up' as const,
     },
   ]
+
+  // User dashboard (non-admin)
+  if (!loading && user?.role !== 'admin' && userStats) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h2 className="text-2xl font-bold">{t('dashboard.welcome')}, {user?.name}</h2>
+          <p className="text-muted-foreground mt-1">{t('dashboard.welcomeDesc')}</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <ShoppingCart className="w-5 h-5 text-primary" />
+                </div>
+              </div>
+              <div className="text-2xl font-bold">{userStats.totalOrders}</div>
+              <p className="text-xs text-muted-foreground mt-1">{t('dashboard.yourOrders')}</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <DollarSign className="w-5 h-5 text-primary" />
+                </div>
+              </div>
+              <div className="text-2xl font-bold">{formatCurrency(userStats.totalSpent)}</div>
+              <p className="text-xs text-muted-foreground mt-1">{t('dashboard.totalSpent')}</p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-6">
@@ -229,7 +270,7 @@ export function DashboardPage() {
                       borderRadius: '8px',
                       color: 'hsl(var(--card-foreground))',
                     }}
-                    formatter={(value: number) => [formatCurrency(value), 'Revenue']}
+                    formatter={(value: number) => [formatCurrency(value), t('dashboard.revenueLabel')]}
                   />
                   <Bar
                     dataKey="revenue"

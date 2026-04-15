@@ -89,7 +89,7 @@ export function ProfilePage() {
                 <p className="text-sm text-muted-foreground">{user?.email}</p>
                 {user?.role === 'admin' && (
                   <span className="mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
-                    Admin
+                    {t('profile.adminBadge')}
                   </span>
                 )}
               </div>
@@ -160,7 +160,7 @@ export function ProfilePage() {
                   <div>
                     <div className="font-medium">{t('profile.theme')}</div>
                     <div className="text-sm text-muted-foreground">
-                      Currently: {theme === 'light' ? t('profile.light') : t('profile.dark')}
+                      {t('profile.currently')}: {theme === 'light' ? t('profile.light') : t('profile.dark')}
                     </div>
                   </div>
                 </div>
@@ -196,7 +196,7 @@ export function ProfilePage() {
                   <div>
                     <div className="font-medium">{t('profile.language')}</div>
                     <div className="text-sm text-muted-foreground">
-                      Currently: {locale === 'en' ? t('profile.english') : t('profile.arabic')}
+                      {t('profile.currently')}: {locale === 'en' ? t('profile.english') : t('profile.arabic')}
                     </div>
                   </div>
                 </div>

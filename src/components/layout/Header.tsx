@@ -46,10 +46,10 @@ export function Header() {
         <div className="flex items-center gap-3">
           {/* Search */}
           <div className="hidden md:flex items-center relative">
-            <Search className="absolute left-3 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute start-3 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder={t('common.search')}
-              className="pl-9 w-64 h-9 bg-muted/50 border-0 focus-visible:ring-1"
+              className="ps-9 w-64 h-9 bg-muted/50 border-0 focus-visible:ring-1"
             />
           </div>
 

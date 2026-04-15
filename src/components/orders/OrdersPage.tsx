@@ -94,7 +94,7 @@ export function OrdersPage() {
       }
     } catch (error) {
       console.error('Failed to fetch orders:', error)
-      toast.error('Failed to load orders')
+      toast.error(t('orders.loadFailed'))
     } finally {
       setLoading(false)
     }
@@ -119,11 +119,11 @@ export function OrdersPage() {
       const data = await res.json()
 
       if (data.success) {
-        toast.success('Order status updated')
+        toast.success(t('orders.orderStatusUpdated'))
         fetchOrders()
         setDetailOpen(false)
       } else {
-        toast.error(data.error?.message || 'Failed to update status')
+        toast.error(data.error?.message || t('orders.orderStatusFailed'))
       }
     } catch {
       toast.error(t('errors.500Desc'))
@@ -176,7 +176,7 @@ export function OrdersPage() {
             <SelectItem value="all">{t('common.all')}</SelectItem>
             <SelectItem value="pending">{t('orders.pending')}</SelectItem>
             <SelectItem value="processing">{t('orders.processing')}</SelectItem>
-            <SelectItem value="shipped">Shipped</SelectItem>
+            <SelectItem value="shipped">{t('orders.shipped')}</SelectItem>
             <SelectItem value="delivered">{t('orders.delivered')}</SelectItem>
             <SelectItem value="cancelled">{t('orders.cancelled')}</SelectItem>
           </SelectContent>
@@ -300,7 +300,7 @@ export function OrdersPage() {
                 </div>
                 {selectedOrder.paymentMethod && (
                   <div>
-                    <span className="text-muted-foreground">Payment</span>
+                    <span className="text-muted-foreground">{t('orders.paymentMethod')}</span>
                     <p className="font-medium capitalize">
                       {selectedOrder.paymentMethod.replace(/_/g, ' ')}
                     </p>
@@ -332,15 +332,15 @@ export function OrdersPage() {
               {/* Summary */}
               <div className="border-t border-border pt-4 space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="text-muted-foreground">{t('orders.subtotalLabel')}</span>
                   <span>{formatCurrency(selectedOrder.subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Tax</span>
+                  <span className="text-muted-foreground">{t('orders.taxLabel')}</span>
                   <span>{formatCurrency(selectedOrder.tax)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Shipping</span>
+                  <span className="text-muted-foreground">{t('orders.shippingLabel')}</span>
                   <span>{formatCurrency(selectedOrder.shipping)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-base border-t border-border pt-2">

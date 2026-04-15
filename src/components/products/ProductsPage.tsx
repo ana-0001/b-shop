@@ -128,7 +128,7 @@ export function ProductsPage() {
       }
     } catch (error) {
       console.error('Failed to fetch products:', error)
-      toast.error('Failed to load products')
+      toast.error(t('products.loadFailed'))
     } finally {
       setLoading(false)
     }
@@ -194,7 +194,7 @@ export function ProductsPage() {
         setEditDialogOpen(false)
         fetchProducts()
       } else {
-        toast.error(data.error?.message || 'Failed to save product')
+        toast.error(data.error?.message || t('products.saveFailed'))
       }
     } catch {
       toast.error(t('errors.500Desc'))
@@ -215,7 +215,7 @@ export function ProductsPage() {
         setDeleteDialogOpen(false)
         fetchProducts()
       } else {
-        toast.error(data.error?.message || 'Failed to delete product')
+        toast.error(data.error?.message || t('products.deleteFailed'))
       }
     } catch {
       toast.error(t('errors.500Desc'))
@@ -444,11 +444,11 @@ export function ProductsPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label>SKU</Label>
+                <Label>{t('products.sku')}</Label>
                 <Input
                   value={form.sku}
                   onChange={(e) => setForm({ ...form, sku: e.target.value })}
-                  placeholder="SKU-001"
+                  placeholder={t('products.skuPlaceholder')}
                 />
               </div>
             </div>
@@ -457,7 +457,7 @@ export function ProductsPage() {
               <Input
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                placeholder="Electronics"
+                placeholder={t('products.categoryPlaceholder')}
               />
             </div>
             <div className="grid gap-2">

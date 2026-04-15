@@ -50,6 +50,7 @@ export function LoginPage() {
         name: data.data.user.name,
         email: data.data.user.email,
         role: data.data.user.role,
+        avatar: data.data.user.avatar,
       })
     } catch {
       setError(t('errors.500Desc'))
@@ -172,12 +173,12 @@ export function LoginPage() {
 
             {/* Demo credentials */}
             <div className="mt-6 p-3 rounded-lg bg-muted/50 text-xs space-y-1">
-              <p className="font-medium text-muted-foreground">Demo Accounts:</p>
+              <p className="font-medium text-muted-foreground">{t('auth.demoAccounts')}</p>
               <p className="text-muted-foreground">
-                Admin: <code className="bg-muted px-1 rounded">admin@bshop.com</code> / <code className="bg-muted px-1 rounded">Admin@123</code>
+                {t('auth.adminLabel')}: <code className="bg-muted px-1 rounded">admin@bshop.com</code> / <code className="bg-muted px-1 rounded">Admin@123</code>
               </p>
               <p className="text-muted-foreground">
-                User: <code className="bg-muted px-1 rounded">user@bshop.com</code> / <code className="bg-muted px-1 rounded">User@123</code>
+                {t('auth.userLabel')}: <code className="bg-muted px-1 rounded">user@bshop.com</code> / <code className="bg-muted px-1 rounded">User@123</code>
               </p>
             </div>
           </CardContent>
