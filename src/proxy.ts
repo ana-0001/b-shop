@@ -7,6 +7,7 @@ const publicRoutes = [
   '/api/auth/forgot-password',
   '/api/auth/refresh',
   '/api/health',
+  '/api/download',
 ]
 
 export function proxy(request: NextRequest) {
