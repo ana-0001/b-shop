@@ -10,8 +10,9 @@ import { DashboardPage } from '@/components/dashboard/DashboardPage'
 import { ProductsPage } from '@/components/products/ProductsPage'
 import { OrdersPage } from '@/components/orders/OrdersPage'
 import { ProfilePage } from '@/components/profile/ProfilePage'
+import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { Store } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 
 export function ScreenRouter() {
   const { currentScreen, isAuthenticated } = useAppStore()
@@ -42,36 +43,44 @@ export function ScreenRouter() {
 
   // Auth screens
   if (!isAuthenticated) {
-    switch (currentScreen) {
-      case 'login':
-        return <LoginPage />
-      case 'signup':
-        return <SignUpPage />
-      case 'forgot-password':
-        return <ForgotPasswordPage />
-      default:
-        return <LoginPage />
-    }
+    return (
+      <ErrorBoundary>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentScreen}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            {currentScreen === 'signup' && <SignUpPage />}
+            {currentScreen === 'forgot-password' && <ForgotPasswordPage />}
+            {currentScreen !== 'signup' && currentScreen !== 'forgot-password' && <LoginPage />}
+          </motion.div>
+        </AnimatePresence>
+      </ErrorBoundary>
+    )
   }
 
   // App screens (authenticated)
-  const pages: Record<string, React.ReactNode> = {
-    dashboard: <DashboardPage />,
-    products: <ProductsPage />,
-    orders: <OrdersPage />,
-    profile: <ProfilePage />,
-  }
-
   return (
-    <MainLayout>
-      <motion.div
-        key={currentScreen}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {pages[currentScreen] || <DashboardPage />}
-      </motion.div>
-    </MainLayout>
+    <ErrorBoundary>
+      <MainLayout>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentScreen}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            {currentScreen === 'products' && <ProductsPage />}
+            {currentScreen === 'orders' && <OrdersPage />}
+            {currentScreen === 'profile' && <ProfilePage />}
+            {currentScreen !== 'products' && currentScreen !== 'orders' && currentScreen !== 'profile' && <DashboardPage />}
+          </motion.div>
+        </AnimatePresence>
+      </MainLayout>
+    </ErrorBoundary>
   )
 }

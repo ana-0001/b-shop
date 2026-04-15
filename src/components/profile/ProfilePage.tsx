@@ -148,7 +148,7 @@ export function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">{t('profile.preferences')}</CardTitle>
-              <CardDescription>Customize your app experience</CardDescription>
+              <CardDescription>{t('profile.preferencesDesc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Theme */}

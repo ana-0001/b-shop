@@ -24,7 +24,7 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
+  Tooltip as RechartsTooltip,
   ResponsiveContainer,
   LineChart,
   Line,
@@ -170,7 +170,7 @@ export function DashboardPage() {
       <div>
         <h2 className="text-2xl font-bold">{t('dashboard.welcome')}, {user?.name} 👋</h2>
         <p className="text-muted-foreground mt-1">
-          Here&apos;s what&apos;s happening with your store today.
+          {t('dashboard.welcomeDesc')}
         </p>
       </div>
 
@@ -205,7 +205,7 @@ export function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">{t('dashboard.revenueOverview')}</CardTitle>
-            <CardDescription>{t('dashboard.monthly')} revenue & orders</CardDescription>
+            <CardDescription>{t('dashboard.revenueDesc')}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-72">
@@ -222,7 +222,7 @@ export function DashboardPage() {
                     tick={{ fill: 'hsl(var(--muted-foreground))' }}
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                   />
-                  <Tooltip
+                  <RechartsTooltip
                     contentStyle={{
                       backgroundColor: 'hsl(var(--card))',
                       border: '1px solid hsl(var(--border))',
@@ -245,8 +245,8 @@ export function DashboardPage() {
         {/* Orders trend chart */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">{t('orders.title')} Trend</CardTitle>
-            <CardDescription>Monthly order volume</CardDescription>
+            <CardTitle className="text-base">{t('dashboard.ordersTrend')}</CardTitle>
+            <CardDescription>{t('dashboard.ordersTrendDesc')}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-72">
@@ -262,7 +262,7 @@ export function DashboardPage() {
                     className="text-xs"
                     tick={{ fill: 'hsl(var(--muted-foreground))' }}
                   />
-                  <Tooltip
+                  <RechartsTooltip
                     contentStyle={{
                       backgroundColor: 'hsl(var(--card))',
                       border: '1px solid hsl(var(--border))',
@@ -289,7 +289,7 @@ export function DashboardPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">{t('dashboard.recentOrders')}</CardTitle>
-          <CardDescription>Latest order activity</CardDescription>
+          <CardDescription>{t('dashboard.latestOrdersDesc')}</CardDescription>
         </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">

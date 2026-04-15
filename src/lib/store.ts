@@ -18,6 +18,8 @@ interface UserData {
   name: string
   email: string
   role: string
+  avatar?: string
+  phone?: string
 }
 
 interface AppState {

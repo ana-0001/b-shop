@@ -154,7 +154,7 @@ export function OrdersPage() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-bold">{t('orders.title')}</h2>
-        <p className="text-muted-foreground mt-1">{orders.length} total orders</p>
+        <p className="text-muted-foreground mt-1">{t('orders.totalOrders', { count: orders.length })}</p>
       </div>
 
       {/* Filters */}
@@ -276,9 +276,9 @@ export function OrdersPage() {
                       <SelectValue placeholder={t('orders.updateStatus')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="confirmed">Confirmed</SelectItem>
+                      <SelectItem value="confirmed">{t('orders.confirmed')}</SelectItem>
                       <SelectItem value="processing">{t('orders.processing')}</SelectItem>
-                      <SelectItem value="shipped">Shipped</SelectItem>
+                      <SelectItem value="shipped">{t('orders.shipped')}</SelectItem>
                       <SelectItem value="delivered">{t('orders.delivered')}</SelectItem>
                       <SelectItem value="cancelled">{t('orders.cancelled')}</SelectItem>
                     </SelectContent>

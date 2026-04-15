@@ -271,8 +271,8 @@ export function ProductsPage() {
             <SelectContent>
               <SelectItem value="all">{t('common.all')}</SelectItem>
               <SelectItem value="active">{t('products.active')}</SelectItem>
-              <SelectItem value="draft">Draft</SelectItem>
-              <SelectItem value="archived">Archived</SelectItem>
+              <SelectItem value="draft">{t('products.draft')}</SelectItem>
+              <SelectItem value="archived">{t('products.archived')}</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -389,7 +389,7 @@ export function ProductsPage() {
               {selectedProduct ? t('products.editProduct') : t('products.addProduct')}
             </DialogTitle>
             <DialogDescription>
-              {selectedProduct ? 'Update product information' : 'Add a new product to your store'}
+              {selectedProduct ? t('products.editProductDesc') : t('products.addProductDesc')}
             </DialogDescription>
           </DialogHeader>
 
@@ -399,7 +399,7 @@ export function ProductsPage() {
               <Input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Product name"
+                placeholder={t('products.productPlaceholder')}
               />
             </div>
             <div className="grid gap-2">
@@ -407,7 +407,7 @@ export function ProductsPage() {
               <Textarea
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                placeholder="Product description..."
+                placeholder={t('products.descPlaceholder')}
                 rows={3}
               />
             </div>
@@ -423,7 +423,7 @@ export function ProductsPage() {
                 />
               </div>
               <div className="grid gap-2">
-                <Label>Compare Price</Label>
+                <Label>{t('products.comparePrice')}</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -468,8 +468,8 @@ export function ProductsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="active">{t('products.active')}</SelectItem>
-                  <SelectItem value="draft">Draft</SelectItem>
-                  <SelectItem value="archived">Archived</SelectItem>
+                  <SelectItem value="draft">{t('products.draft')}</SelectItem>
+                  <SelectItem value="archived">{t('products.archived')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

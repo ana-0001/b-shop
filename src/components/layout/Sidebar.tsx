@@ -129,9 +129,7 @@ export function Sidebar({ className }: SidebarProps) {
           {/* Logout */}
           <button
             onClick={() => {
-              fetch('/api/auth/me', { method: 'POST' }).then(() => {
-                useAppStore.getState().logout()
-              })
+              useAppStore.getState().logout()
             }}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
           >
