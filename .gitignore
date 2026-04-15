@@ -30,8 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files
+.env.local
+.env*.local
+
+# Keep .env.example
+!.env.example
 
 # vercel
 .vercel
@@ -52,3 +56,17 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# Database
+/db/
+*.db
+
+# Work logs
+/worklog.md
+
+# Download & upload dirs
+/download/
+/upload/
+
+# Public zip files
+/public/*.zip
