@@ -77,7 +77,7 @@ interface Product {
 
 export function ProductsPage() {
   const { t } = useTranslation()
-  const { user } = useAppStore()
+  const { user, locale: appLocale } = useAppStore()
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
@@ -105,8 +105,17 @@ export function ProductsPage() {
   })
 
   const isAdmin = user?.role === 'admin'
+  const dateLocale = appLocale === 'ar' ? 'ar-SA' : 'en-US'
+  const getStatusText = (status: string) => {
+    const map: Record<string, string> = {
+      active: t('products.active'),
+      draft: t('products.draft'),
+      archived: t('products.archived'),
+    }
+    return map[status] || status
+  }
   const formatCurrency = (amount: number) =>
-    `${t('common.currency')}${amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+    `${t('common.currency')}${amount.toLocaleString(dateLocale, { minimumFractionDigits: 2 })}`
 
   const fetchProducts = useCallback(async () => {
     setLoading(true)
@@ -244,12 +253,12 @@ export function ProductsPage() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             placeholder={t('common.search')}
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
-            className="pl-9"
+            className="ps-9"
           />
         </div>
         <Select value={categoryFilter} onValueChange={(v) => { setCategoryFilter(v === 'all' ? '' : v); setPage(1) }}>
@@ -343,7 +352,7 @@ export function ProductsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant={product.status === 'active' ? 'default' : 'secondary'}>
-                        {product.status}
+                        {getStatusText(product.status)}
                       </Badge>
                     </TableCell>
                     {isAdmin && (

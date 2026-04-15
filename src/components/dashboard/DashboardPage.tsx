@@ -60,6 +60,7 @@ interface RecentOrder {
 export function DashboardPage() {
   const { t } = useTranslation()
   const { user } = useAppStore()
+  const dateLocale = useAppStore(s => s.locale) === 'ar' ? 'ar-SA' : 'en-US'
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [userStats, setUserStats] = useState<{ totalOrders: number; totalSpent: number } | null>(null)
   const [monthlyRevenue, setMonthlyRevenue] = useState<MonthlyRevenue[]>([])
@@ -92,11 +93,11 @@ export function DashboardPage() {
   }, [user?.role])
 
   const formatCurrency = (amount: number) => {
-    return `${t('common.currency')}${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    return `${t('common.currency')}${amount.toLocaleString(dateLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
   }
 
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString('en-US', {
+    return new Date(dateStr).toLocaleDateString(dateLocale, {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -113,6 +114,18 @@ export function DashboardPage() {
       cancelled: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
     }
     return colors[status] || colors.pending
+  }
+
+  const getStatusText = (status: string) => {
+    const map: Record<string, string> = {
+      pending: t('orders.pending'),
+      confirmed: t('orders.confirmed'),
+      processing: t('orders.processing'),
+      shipped: t('orders.shipped'),
+      delivered: t('orders.delivered'),
+      cancelled: t('orders.cancelled'),
+    }
+    return map[status] || status
   }
 
   if (loading) {
@@ -358,7 +371,7 @@ export function DashboardPage() {
                       <td className="py-3 font-medium">{formatCurrency(order.total)}</td>
                       <td className="py-3">
                         <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(order.status)}`}>
-                          {order.status}
+                          {getStatusText(order.status)}
                         </span>
                       </td>
                     </tr>

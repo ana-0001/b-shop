@@ -64,7 +64,7 @@ interface Order {
 
 export function OrdersPage() {
   const { t } = useTranslation()
-  const { user } = useAppStore()
+  const { user, locale: appLocale } = useAppStore()
   const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
@@ -73,9 +73,10 @@ export function OrdersPage() {
   const [detailOpen, setDetailOpen] = useState(false)
 
   const isAdmin = user?.role === 'admin'
+  const dateLocale = appLocale === 'ar' ? 'ar-SA' : 'en-US'
 
   const formatCurrency = (amount: number) =>
-    `${t('common.currency')}${amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+    `${t('common.currency')}${amount.toLocaleString(dateLocale, { minimumFractionDigits: 2 })}`
 
   const fetchOrders = useCallback(async () => {
     setLoading(true)
@@ -142,6 +143,18 @@ export function OrdersPage() {
     return colors[status] || colors.pending
   }
 
+  const getStatusText = (status: string) => {
+    const map: Record<string, string> = {
+      pending: t('orders.pending'),
+      confirmed: t('orders.confirmed'),
+      processing: t('orders.processing'),
+      shipped: t('orders.shipped'),
+      delivered: t('orders.delivered'),
+      cancelled: t('orders.cancelled'),
+    }
+    return map[status] || status
+  }
+
   const filteredOrders = search
     ? orders.filter(o =>
         o.orderNumber.toLowerCase().includes(search.toLowerCase()) ||
@@ -160,12 +173,12 @@ export function OrdersPage() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             placeholder={t('common.search')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
+            className="ps-9"
           />
         </div>
         <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v === 'all' ? '' : v)}>
@@ -223,7 +236,7 @@ export function OrdersPage() {
                       </TableCell>
                     )}
                     <TableCell className="text-muted-foreground text-sm">
-                      {new Date(order.createdAt).toLocaleDateString('en-US', {
+                      {new Date(order.createdAt).toLocaleDateString(dateLocale, {
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric',
@@ -235,7 +248,7 @@ export function OrdersPage() {
                     <TableCell className="font-medium">{formatCurrency(order.total)}</TableCell>
                     <TableCell>
                       <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${getStatusColor(order.status)}`}>
-                        {order.status}
+                        {getStatusText(order.status)}
                       </span>
                     </TableCell>
                     <TableCell>
@@ -267,7 +280,7 @@ export function OrdersPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium capitalize ${getStatusColor(selectedOrder.status)}`}>
-                    {selectedOrder.status}
+                    {getStatusText(selectedOrder.status)}
                   </span>
                 </div>
                 {isAdmin && selectedOrder.status !== 'delivered' && selectedOrder.status !== 'cancelled' && (
@@ -291,7 +304,7 @@ export function OrdersPage() {
                 <div>
                   <span className="text-muted-foreground">{t('dashboard.date')}</span>
                   <p className="font-medium">
-                    {new Date(selectedOrder.createdAt).toLocaleDateString('en-US', {
+                    {new Date(selectedOrder.createdAt).toLocaleDateString(dateLocale, {
                       month: 'long',
                       day: 'numeric',
                       year: 'numeric',

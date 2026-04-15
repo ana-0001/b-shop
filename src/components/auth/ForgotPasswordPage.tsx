@@ -29,9 +29,18 @@ export function ForgotPasswordPage() {
 
     setLoading(true)
     try {
-      // Simulate sending reset email (in production, this would call the API)
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      setSent(true)
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const data = await res.json()
+
+      if (data.success) {
+        setSent(true)
+      } else {
+        setError(data.error?.message || t('errors.500Desc'))
+      }
     } catch {
       setError(t('errors.500Desc'))
     } finally {

@@ -37,15 +37,27 @@ export function ProfilePage() {
     }
 
     setSaving(true)
-    // Simulate save (in production, call PUT /api/users/me)
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    try {
+      const res = await fetch('/api/users/me', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone }),
+      })
+      const data = await res.json()
 
-    if (user) {
-      login({ ...user, name, email })
+      if (data.success) {
+        if (user) {
+          login({ ...user, name: data.data.name, email: data.data.email, phone: data.data.phone, avatar: data.data.avatar })
+        }
+        toast.success(t('profile.profileUpdated'))
+      } else {
+        toast.error(data.error?.message || t('errors.500Desc'))
+      }
+    } catch {
+      toast.error(t('errors.500Desc'))
+    } finally {
+      setSaving(false)
     }
-
-    toast.success(t('profile.profileUpdated'))
-    setSaving(false)
   }
 
   const initials = user?.name
