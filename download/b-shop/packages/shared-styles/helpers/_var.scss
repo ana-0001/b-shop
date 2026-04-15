@@ -1,0 +1,223 @@
+// ============================================================
+// @b-shop/shared-styles — Design Tokens
+// Variables, Functions, Maps
+// ============================================================
+
+// ─── Fonts ─────────────────────────────────────────────────
+$ffy: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// ─── Font Sizes ────────────────────────────────────────────
+$fs-7: 2rem;       // Hero Titles   (32px)
+$fs-6: 1.5rem;     // H1            (24px)
+$fs-5: 1.25rem;    // H2            (20px)
+$fs-4: 1rem;       // Body / Base   (16px)
+$fs-3: 0.9rem;     // Small         (14.4px)
+$fs-2: 0.75rem;    // Caption       (12px)
+$fs-1: 0.625rem;   // Micro         (10px)
+
+// ─── Font Weights ──────────────────────────────────────────
+$fw-1: 300;   // Light
+$fw-3: 400;   // Regular
+$fw-4: 500;   // Medium
+$fw-5: 600;   // Semibold
+$fw-6: 700;   // Bold
+$fw-7: 800;   // Extra Bold
+$fw-9: 900;   // Black
+
+// ─── Line Heights ──────────────────────────────────────────
+$lh-heading: 1.2;
+$lh-body: 1.5;
+$lh-tight: 1;
+
+// ─── Spacing (8px Base Grid) ──────────────────────────────
+$space-2xs: 0.125rem;  // 2px
+$space-xs:  0.25rem;   // 4px
+$space-sm:  0.5rem;    // 8px
+$space-md:  1rem;      // 16px
+$space-lg:  1.5rem;    // 24px
+$space-xl:  2rem;      // 32px
+$space-2xl: 3rem;      // 48px
+$space-3xl: 4rem;      // 64px
+$space-4xl: 6rem;      // 96px
+
+// ─── Z-Index Scale ─────────────────────────────────────────
+$z-base:     0;
+$z-dropdown: 100;
+$z-sticky:   200;
+$z-overlay:  300;
+$z-modal:    400;
+$z-popover:  500;
+$z-tooltip:  600;
+$z-toast:    700;
+
+// ─── Transition Durations ──────────────────────────────────
+$tr-fast:   150ms;
+$tr-base:   250ms;
+$tr-slow:   400ms;
+$tr-slower: 600ms;
+
+// ─── Breakpoints (Mobile First) ───────────────────────────
+$ss:  320px;   // Small phones
+$xs:  480px;   // Large phones
+$sm:  640px;   // Phablets
+$md:  768px;   // Tablets
+$lg:  1024px;  // Small desktops
+$xl:  1280px;  // Desktops
+$xxl: 1536px;  // Large screens
+
+// ─── Border Radius Values ─────────────────────────────────
+$radius-sm:   0.375rem;  // 6px
+$radius-md:   0.5rem;    // 8px
+$radius-lg:   0.75rem;   // 12px
+$radius-xl:   1rem;      // 16px
+$radius-2xl:  1.5rem;    // 24px
+$radius-full: 9999px;
+
+// ─── Color Tokens (HSL Values) ────────────────────────────
+// Primary Palette
+$py-h: 210; $py-s: 80%; $py-l: 40%;
+$py-light-h: 210; $py-light-s: 80%; $py-light-l: 55%;
+$py-dark-h: 210; $py-dark-s: 80%; $py-dark-l: 30%;
+
+// Secondary Palette
+$sy-h: 210; $sy-s: 30%; $sy-l: 60%;
+
+// Accent
+$at-h: 160; $at-s: 70%; $at-l: 45%;
+
+// Semantic Colors
+$ok-h: 145; $ok-s: 65%; $ok-l: 42%;
+$err-h: 0;   $err-s: 72%; $err-l: 51%;
+$war-h: 38;  $war-s: 92%; $war-l: 50%;
+$inf-h: 199; $inf-s: 89%; $inf-l: 48%;
+
+// Neutral Colors
+$bg-h: 210; $bg-s: 20%; $bg-l: 98%;
+$te-h: 210; $te-s: 25%; $te-l: 10%;
+$tt-h: 210; $tt-s: 15%; $tt-l: 40%;
+$br-h: 210; $br-s: 20%; $br-l: 88%;
+
+// ─── Dark Mode Overrides ──────────────────────────────────
+$dark-bg-h: 220; $dark-bg-s: 15%; $dark-bg-l: 12%;
+$dark-te-h: 220; $dark-te-s: 15%; $dark-te-l: 95%;
+$dark-tt-h: 220; $dark-tt-s: 10%; $dark-tt-l: 70%;
+$dark-br-h: 220; $dark-br-s: 15%; $dark-br-l: 20%;
+$dark-card-h: 220; $dark-card-s: 15%; $dark-card-l: 18%;
+
+// ─── Theme Maps ────────────────────────────────────────────
+$themes: (
+  light: (
+    bg:     hsl($bg-h, $bg-s, $bg-l),
+    te:     hsl($te-h, $te-s, $te-l),
+    tt:     hsl($tt-h, $tt-s, $tt-l),
+    br:     hsl($br-h, $br-s, $br-l),
+    card:   white,
+    overlay: rgba(0, 0, 0, 0.5),
+    shadow: rgba(0, 0, 0, 0.1),
+  ),
+  dark: (
+    bg:     hsl($dark-bg-h, $dark-bg-s, $dark-bg-l),
+    te:     hsl($dark-te-h, $dark-te-s, $dark-te-l),
+    tt:     hsl($dark-tt-h, $dark-tt-s, $dark-tt-l),
+    br:     hsl($dark-br-h, $dark-br-s, $dark-br-l),
+    card:   hsl($dark-card-h, $dark-card-s, $dark-card-l),
+    overlay: rgba(0, 0, 0, 0.7),
+    shadow: rgba(0, 0, 0, 0.3),
+  ),
+);
+
+// ─── Functions ─────────────────────────────────────────────
+@function to-rem($px) {
+  @return ($px / 16) * 1rem;
+}
+
+@function c($alias) {
+  $map: (
+    py:   hsl(var(--h, #{$py-h}), var(--s, #{$py-s}), var(--l, #{$py-l})),
+    py-light: hsl($py-light-h, $py-light-s, $py-light-l),
+    py-dark:   hsl($py-dark-h, $py-dark-s, $py-dark-l),
+    sy:   hsl($sy-h, $sy-s, $sy-l),
+    at:   hsl($at-h, $at-s, $at-l),
+    ok:   hsl($ok-h, $ok-s, $ok-l),
+    err:  hsl($err-h, $err-s, $err-l),
+    war:  hsl($war-h, $war-s, $war-l),
+    inf:  hsl($inf-h, $inf-s, $inf-l),
+    bg:   var(--bg, hsl($bg-h, $bg-s, $bg-l)),
+    te:   var(--te, hsl($te-h, $te-s, $te-l)),
+    tt:   var(--tt, hsl($tt-h, $tt-s, $tt-l)),
+    br:   var(--br, hsl($br-h, $br-s, $br-l)),
+  );
+  @return map-get($map, $alias) or black;
+}
+
+@function radius($value) {
+  @if $value == 'sm' { @return $radius-sm; }
+  @if $value == 'md' { @return $radius-md; }
+  @if $value == 'lg' { @return $radius-lg; }
+  @if $value == 'xl' { @return $radius-xl; }
+  @if $value == '2xl' { @return $radius-2xl; }
+  @if $value == 'full' { @return $radius-full; }
+  @return $value;
+}
+
+@function shadow($color: 'dark', $opacity: 0.1) {
+  @if $color == 'dark' {
+    @return 0 to-rem(4) to-rem(6) rgba(0, 0, 0, $opacity);
+  }
+  @return 0 to-rem(4) to-rem(6) hsla(var(--h, #{$py-h}), var(--s, #{$py-s}), var(--l, #{$py-l}), $opacity);
+}
+
+@function space($size) {
+  $map: (
+    '2xs': $space-2xs,
+    'xs':  $space-xs,
+    'sm':  $space-sm,
+    'md':  $space-md,
+    'lg':  $space-lg,
+    'xl':  $space-xl,
+    '2xl': $space-2xl,
+    '3xl': $space-3xl,
+    '4xl': $space-4xl,
+  );
+  @return map-get($map, $size);
+}
+
+@function z-index($layer) {
+  $map: (
+    base:     $z-base,
+    dropdown: $z-dropdown,
+    sticky:   $z-sticky,
+    overlay:  $z-overlay,
+    modal:    $z-modal,
+    popover:  $z-popover,
+    tooltip:  $z-tooltip,
+    toast:    $z-toast,
+  );
+  @return map-get($map, $layer);
+}
+
+@function fs($level) {
+  $map: (
+    7: $fs-7,
+    6: $fs-6,
+    5: $fs-5,
+    4: $fs-4,
+    3: $fs-3,
+    2: $fs-2,
+    1: $fs-1,
+  );
+  @return map-get($map, $level);
+}
+
+@function fw($level) {
+  $map: (
+    1: $fw-1,
+    3: $fw-3,
+    4: $fw-4,
+    5: $fw-5,
+    6: $fw-6,
+    7: $fw-7,
+    9: $fw-9,
+  );
+  @return map-get($map, $level);
+}

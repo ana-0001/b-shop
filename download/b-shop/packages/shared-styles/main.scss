@@ -1,0 +1,13 @@
+// ============================================================
+// @b-shop/shared-styles — Main Entry Point
+// Import this file in your app's main SCSS file
+// ============================================================
+
+// Reset
+@use './lib/reset' as *;
+
+// Animations
+@use './lib/animation' as *;
+
+// Helpers: Variables, Mixins, Utilities, Components
+@use './helpers/index' as *;

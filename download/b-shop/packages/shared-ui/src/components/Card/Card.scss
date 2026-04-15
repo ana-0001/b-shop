@@ -1,0 +1,41 @@
+@use '@b-shop/shared-styles/helpers' as h;
+
+.bui-card {
+  &__header {
+    @include h.flex-between;
+    gap: h.space('md');
+    padding-bottom: h.space('md');
+    border-bottom: 1px solid h.c('br');
+    margin-bottom: h.space('md');
+  }
+
+  &__header-content {
+    min-width: 0;
+  }
+
+  &__title {
+    @include h.heading(5);
+    @include h.text-truncate;
+  }
+
+  &__subtitle {
+    font-size: h.$fs-3;
+    color: h.c('tt');
+    margin-top: h.space('2xs');
+  }
+
+  &__action {
+    flex-shrink: 0;
+  }
+
+  &__body {
+    // Default body has no extra styles — padding comes from parent .bui-card
+  }
+
+  &__footer {
+    @include h.flex-between;
+    padding-top: h.space('md);
+    border-top: 1px solid h.c('br');
+    margin-top: h.space('md');
+  }
+}

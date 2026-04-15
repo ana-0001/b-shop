@@ -1,0 +1,92 @@
+@use '@b-shop/shared-styles/helpers' as h;
+
+.bui-input {
+  display: inline-flex;
+  flex-direction: column;
+  gap: h.space('2xs');
+
+  &--full {
+    width: 100%;
+  }
+
+  // ─── Label ──────────────────────────────────────────────
+  &__label {
+    font-size: h.$fs-3;
+    font-weight: h.fw(5);
+    color: h.c('te');
+  }
+
+  &__required {
+    color: h.c('err');
+    margin-inline-start: h.space('2xs');
+  }
+
+  // ─── Wrapper ────────────────────────────────────────────
+  &__wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  // ─── Field ──────────────────────────────────────────────
+  &__field {
+    @include h.input-base;
+  }
+
+  // ─── Variant States ─────────────────────────────────────
+  &--error &__field {
+    border-color: h.c('err');
+    &:focus {
+      box-shadow: 0 0 0 h.to-rem(3) hsla(#{h.$err-h}, #{h.$err-s}, #{h.$err-l}, 0.15);
+    }
+  }
+
+  &--success &__field {
+    border-color: h.c('ok');
+    &:focus {
+      box-shadow: 0 0 0 h.to-rem(3) hsla(#{h.$ok-h}, #{h.$ok-s}, #{h.$ok-l}, 0.15);
+    }
+  }
+
+  // ─── Icons ──────────────────────────────────────────────
+  &__icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: h.c('tt');
+    pointer-events: none;
+
+    svg {
+      width: h.to-rem(18);
+      height: h.to-rem(18);
+    }
+
+    &--left {
+      left: h.space('sm);
+    }
+
+    &--right {
+      right: h.space('sm);
+    }
+  }
+
+  // Adjust padding for icons
+  &__icon--left ~ &__field {
+    padding-inline-start: h.to-rem(40);
+  }
+
+  &__icon--right ~ &__field {
+    padding-inline-end: h.to-rem(40);
+  }
+
+  // ─── Message ────────────────────────────────────────────
+  &__message {
+    font-size: h.$fs-2;
+    line-height: 1.4;
+
+    &--error { color: h.c('err'); }
+    &--success { color: h.c('ok'); }
+    &--helper { color: h.c('tt'); }
+  }
+}

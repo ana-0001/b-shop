@@ -1,0 +1,86 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "noResults": "No results found",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "close": "Close",
+    "retry": "Retry",
+    "home": "Home"
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Sign Up",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "phone": "Phone",
+    "forgotPassword": "Forgot Password?",
+    "resetPassword": "Reset Password",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "welcomeBack": "Welcome Back",
+    "loginSubtitle": "Sign in to continue",
+    "signupSubtitle": "Create your account and start shopping",
+    "terms": "I agree to the Terms and Conditions"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalSales": "Total Sales",
+    "revenue": "Revenue",
+    "orders": "Orders",
+    "customers": "Customers",
+    "recentOrders": "Recent Orders",
+    "viewAll": "View All"
+  },
+  "products": {
+    "title": "Products",
+    "search": "Search products...",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "active": "Active",
+    "draft": "Draft",
+    "archived": "Archived"
+  },
+  "orders": {
+    "title": "Orders",
+    "all": "All",
+    "pending": "Pending",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "search": "Search by order number or customer name..."
+  },
+  "profile": {
+    "title": "Profile",
+    "personalInfo": "Personal Information",
+    "name": "Name",
+    "role": "Role",
+    "admin": "System Admin",
+    "customer": "Customer"
+  },
+  "errors": {
+    "404": {
+      "title": "Page Not Found",
+      "description": "The page you're looking for doesn't exist or has been moved."
+    },
+    "500": {
+      "title": "Server Error",
+      "description": "An unexpected error occurred. Please try again."
+    },
+    "offline": {
+      "title": "No Connection",
+      "description": "Check your internet connection and try again."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "../../packages/config/tsconfig.react.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@b-shop/shared-ui": ["../shared-ui/src/index.ts"],
+      "@b-shop/types": ["../types/src/index.ts"],
+      "@b-shop/utils": ["../utils/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite-env.d.ts"]
+}

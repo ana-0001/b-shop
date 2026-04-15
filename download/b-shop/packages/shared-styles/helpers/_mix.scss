@@ -1,0 +1,252 @@
+// ============================================================
+// @b-shop/shared-styles — Mixins
+// Media Queries, Transitions, Flexbox, Grid, etc.
+// ============================================================
+
+@use 'var' as *;
+
+// ─── Breakpoint Mixins (Mobile First) ─────────────────────
+@mixin ss {
+  @media (min-width: $ss) { @content; }
+}
+@mixin xs {
+  @media (min-width: $xs) { @content; }
+}
+@mixin sm {
+  @media (min-width: $sm) { @content; }
+}
+@mixin md {
+  @media (min-width: $md) { @content; }
+}
+@mixin lg {
+  @media (min-width: $lg) { @content; }
+}
+@mixin xl {
+  @media (min-width: $xl) { @content; }
+}
+@mixin xxl {
+  @media (min-width: $xxl) { @content; }
+}
+
+// Max-width variants
+@mixin max-md {
+  @media (max-width: ($md - 1px)) { @content; }
+}
+@mixin max-lg {
+  @media (max-width: ($lg - 1px)) { @content; }
+}
+
+// ─── Transition Mixins ─────────────────────────────────────
+@mixin transition($properties: all, $duration: $tr-base, $timing: ease) {
+  transition: $properties $duration $timing;
+}
+
+@mixin transition-fast($properties: all) {
+  transition: $properties $tr-fast ease;
+}
+
+@mixin transition-slow($properties: all) {
+  transition: $properties $tr-slow ease;
+}
+
+// ─── Flexbox Mixins ────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+// ─── Grid Mixins ───────────────────────────────────────────
+@mixin grid($cols: 12, $gap: $space-md) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}
+
+@mixin grid-auto($min: 280px, $gap: $space-md) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($min, 1fr));
+  gap: $gap;
+}
+
+// ─── Text Mixins ───────────────────────────────────────────
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin heading($level: 6) {
+  font-size: fs($level);
+  font-weight: fw(6);
+  line-height: $lh-heading;
+  color: c(te);
+}
+
+// ─── Card Mixin ────────────────────────────────────────────
+@mixin card-base {
+  background: var(--card, white);
+  border: 1px solid c(br);
+  border-radius: radius('md');
+  @include transition(border-color, box-shadow);
+}
+
+@mixin card-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(to-rem(12));
+  -webkit-backdrop-filter: blur(to-rem(12));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: radius('lg');
+}
+
+@mixin card-hover {
+  &:hover {
+    box-shadow: shadow('dark', 0.12);
+    transform: translateY(to-rem(-2));
+  }
+}
+
+// ─── Input Mixin ───────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: -sm -md;
+  font-family: $ffy;
+  font-size: $fs-4;
+  line-height: $lh-body;
+  color: c(te);
+  background: var(--card, white);
+  border: 1px solid c(br);
+  border-radius: radius('md');
+  outline: none;
+  @include transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: hsl($tt-h, $tt-s, 65%);
+  }
+
+  &:focus {
+    border-color: c(py);
+    box-shadow: 0 0 0 to-rem(3) hsla(var(--h, #{$py-h}), var(--s, #{$py-s}), var(--l, #{$py-l}), 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Button Mixin ──────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: -xs;
+  padding: -sm -lg;
+  font-family: $ffy;
+  font-size: $fs-4;
+  font-weight: fw(5);
+  line-height: 1;
+  border: none;
+  border-radius: radius('lg');
+  cursor: pointer;
+  min-height: to-rem(44);
+  @include transition(background-color, transform, box-shadow);
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// ─── Scrollbar Mixin ───────────────────────────────────────
+@mixin custom-scrollbar($width: to-rem(6), $track: transparent, $thumb: c(br)) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius-full;
+  }
+}
+
+// ─── Container Mixin ───────────────────────────────────────
+@mixin container($max-width: $xl) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: -lg;
+
+  @include lg {
+    padding-inline: -xl;
+  }
+}
+
+// ─── Screen Reader Only ────────────────────────────────────
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// ─── RTL-Aware Margin/Padding ──────────────────────────────
+@mixin rtl($property, $value) {
+  #{$property}-left: $value;
+  #{$property}-right: $value;
+  [dir="rtl"] & {
+    #{$property}-left: 0;
+    #{$property}-right: $value;
+  }
+}
+
+// ─── Keyframe Mixin ────────────────────────────────────────
+@mixin keyframes($name) {
+  @keyframes #{$name} {
+    @content;
+  }
+}

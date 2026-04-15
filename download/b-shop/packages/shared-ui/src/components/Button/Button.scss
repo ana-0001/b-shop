@@ -1,0 +1,121 @@
+// ============================================================
+// Button Styles — BUI
+// ============================================================
+
+@use '@b-shop/shared-styles/helpers' as h;
+
+.bui-btn {
+  @include h.btn-base;
+
+  // ─── Variant Colors ────────────────────────────────────
+  &--primary {
+    background: h.c('py');
+    color: white;
+    &:hover:not(:disabled) { background: hsl(var(--h, #{h.$py-h}), var(--s, #{h.$py-s}), calc(var(--l, #{h.$py-l}) + 5%)); }
+    &:active:not(:disabled) { background: hsl(var(--h, #{h.$py-h}), var(--s, #{h.$py-s}), calc(var(--l, #{h.$py-l}) - 5%)); }
+  }
+
+  &--secondary {
+    background: h.c('sy');
+    color: h.c('te');
+    &:hover:not(:disabled) { opacity: 0.9; }
+  }
+
+  &--outline {
+    background: transparent;
+    color: h.c('py');
+    border: 1.5px solid h.c('py');
+    &:hover:not(:disabled) { background: hsla(var(--h, #{h.$py-h}), var(--s, #{h.$py-s}), var(--l, #{h.$py-l}), 0.08); }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: h.c('tt');
+    &:hover:not(:disabled) { background: hsla(var(--h, #{h.$py-h}), var(--s, #{h.$py-s}), var(--l, #{h.$py-l}), 0.06); }
+  }
+
+  &--success {
+    background: h.c('ok');
+    color: white;
+    &:hover:not(:disabled) { opacity: 0.9; }
+  }
+
+  &--danger {
+    background: h.c('err');
+    color: white;
+    &:hover:not(:disabled) { opacity: 0.9; }
+  }
+
+  // ─── Sizes ─────────────────────────────────────────────
+  &--xs {
+    padding: h.space('2xs') h.space('sm');
+    font-size: h.$fs-2;
+    min-height: h.to-rem(28);
+    border-radius: h.radius('sm');
+    gap: h.space('2xs');
+  }
+
+  &--sm {
+    padding: h.space('xs') h.space('sm');
+    font-size: h.$fs-3;
+    min-height: h.to-rem(36);
+    gap: h.space('2xs');
+  }
+
+  &--md {
+    padding: h.space('sm') h.space('lg');
+    font-size: h.$fs-4;
+    min-height: h.to-rem(44);
+  }
+
+  &--lg {
+    padding: h.space('md') h.space('xl');
+    font-size: h.$fs-5;
+    min-height: h.to-rem(52);
+  }
+
+  &--xl {
+    padding: h.space('md') h.space('2xl');
+    font-size: h.$fs-6;
+    min-height: h.to-rem(60);
+  }
+
+  // ─── Modifiers ─────────────────────────────────────────
+  &--full {
+    width: 100%;
+  }
+
+  &--loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  // ─── Children ──────────────────────────────────────────
+  &__spinner {
+    width: h.to-rem(18);
+    height: h.to-rem(18);
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: h.to-rem(18);
+      height: h.to-rem(18);
+    }
+
+    &--left { margin-inline-end: h.space('2xs'); }
+    &--right { margin-inline-start: h.space('2xs'); }
+  }
+
+  &__label {
+    white-space: nowrap;
+  }
+}

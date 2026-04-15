@@ -1,0 +1,199 @@
+// ============================================================
+// @b-shop/shared-styles — Animations Library
+// Reusable keyframes + animation classes
+// ============================================================
+
+@use '../helpers/var' as *;
+
+// ─── Keyframes ─────────────────────────────────────────────
+
+// Fade
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+// Fade + Scale
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+// Slide Up
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(to-rem(20));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(to-rem(-20));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Slide from sides
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(to-rem(30));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(to-rem(-30));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Spin
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// Pulse
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+// Bounce
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(-15%);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+// Shake (for errors)
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(to-rem(-4)); }
+  20%, 40%, 60%, 80% { transform: translateX(to-rem(4)); }
+}
+
+// Shimmer (for skeletons)
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// ─── Animation Utility Classes ─────────────────────────────
+
+.animate-fade-in {
+  animation: fade-in $tr-base ease forwards;
+}
+
+.animate-fade-out {
+  animation: fade-out $tr-base ease forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in $tr-base ease forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up $tr-slow ease forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down $tr-slow ease forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right $tr-slow ease forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left $tr-slow ease forwards;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+// ─── Staggered Animation Delays ────────────────────────────
+@for $i from 1 through 10 {
+  .animate-delay-#{$i} {
+    animation-delay: #{$i * 100}ms;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+}
+
+// ─── Transition Utility Classes ────────────────────────────
+.transition-none  { transition: none; }
+.transition-all    { transition: all $tr-base ease; }
+.transition-colors { transition: color $tr-base ease, background-color $tr-base ease, border-color $tr-base ease; }
+.transition-opacity { transition: opacity $tr-base ease; }
+.transition-transform { transition: transform $tr-base ease; }
+
+// ─── Duration Modifiers ────────────────────────────────────
+.duration-fast   { transition-duration: $tr-fast; }
+.duration-normal { transition-duration: $tr-base; }
+.duration-slow   { transition-duration: $tr-slow; }
+.duration-slower { transition-duration: $tr-slower; }
+
+// ─── Easing Modifiers ──────────────────────────────────────
+.ease-linear  { transition-timing-function: linear; }
+.ease-in      { transition-timing-function: ease-in; }
+.ease-out     { transition-timing-function: ease-out; }
+.ease-in-out  { transition-timing-function: ease-in-out; }
